@@ -30,7 +30,7 @@
   <!-- GSAP & ScrollTrigger CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
+ 
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -53,7 +53,7 @@
       },
     };
   </script>
-
+ 
   <style>
     :root {
       --bg-primary: #050507;
@@ -61,14 +61,14 @@
       --glow-color-1: rgba(99, 102, 241, 0.18);
       --glow-color-2: rgba(6, 182, 212, 0.14);
     }
-
+ 
     body {
       background-color: var(--bg-primary);
       color: #f4f4f5;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
-
+ 
     /* Full-screen fixed 3D WebGL canvas */
     #bg-canvas {
       position: fixed;
@@ -79,7 +79,7 @@
       z-index: 0;
       pointer-events: none;
     }
-
+ 
     /* Subtle Ambient Radial Overlay for readability */
     .ambient-overlay {
       position: fixed;
@@ -91,7 +91,7 @@
         radial-gradient(550px circle at 85% 30%, var(--glow-color-2), transparent 65%),
         linear-gradient(to bottom, rgba(5, 5, 7, 0.2), rgba(5, 5, 7, 0.72));
     }
-
+ 
     /* Custom Magnetic Glowing Cursor (Desktop only) */
     @media (hover: hover) and (pointer: fine) {
       .custom-cursor {
@@ -128,14 +128,14 @@
         border-color: #22d3ee;
       }
     }
-
+ 
     @media (hover: none), (pointer: coarse) {
       .custom-cursor,
       .custom-cursor-dot {
         display: none !important;
       }
     }
-
+ 
     /* 3D Perspective Tilt & Spotlight Glass Card */
     .glass-card {
       position: relative;
@@ -148,7 +148,7 @@
       overflow: hidden;
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-
+ 
     .glass-card::before {
       content: '';
       position: absolute;
@@ -165,22 +165,22 @@
       transition: opacity 0.3s ease;
       z-index: 0;
     }
-
+ 
     .glass-card:hover::before {
       opacity: 1;
     }
-
+ 
     .glass-card:hover {
       border-color: rgba(6, 182, 212, 0.32);
       box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85),
                   0 0 28px -10px rgba(6, 182, 212, 0.25);
     }
-
+ 
     .glass-card > * {
       position: relative;
       z-index: 1;
     }
-
+ 
     /* Glowing Gradient Typography */
     .text-gradient-glow {
       background: linear-gradient(110deg, #22d3ee 0%, #818cf8 45%, #e4e4e7 100%);
@@ -189,24 +189,24 @@
       color: transparent;
       filter: drop-shadow(0 0 24px rgba(6, 182, 212, 0.22));
     }
-
+ 
     /* Blinking terminal cursor */
     .cursor-blink {
       animation: blink 1s step-end infinite;
     }
-
+ 
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
-
+ 
     /* Pulse ring for availability dot */
     @keyframes pulse-ring {
       0% { transform: scale(0.95); opacity: 0.9; }
       70% { transform: scale(2.1); opacity: 0; }
       100% { transform: scale(2.1); opacity: 0; }
     }
-
+ 
     .status-pulse::after {
       content: '';
       position: absolute;
@@ -215,7 +215,7 @@
       background-color: #22d3ee;
       animation: pulse-ring 2s infinite;
     }
-
+ 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
@@ -236,11 +236,11 @@
   <!-- Interactive 3D Three.js WebGL Canvas -->
   <canvas id="bg-canvas"></canvas>
   <div class="ambient-overlay"></div>
-
+ 
   <!-- Custom Magnetic Glowing Cursor -->
   <div id="cursor-ring" class="custom-cursor"></div>
   <div id="cursor-dot" class="custom-cursor-dot"></div>
-
+ 
   <!-- Sticky Top Navbar -->
   <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/70 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -248,7 +248,7 @@
       <a href="#top" class="font-mono text-base sm:text-lg font-semibold tracking-tight text-white flex items-center gap-0.5 hover-target">
         <span>ishan.dev</span><span class="text-cyan-400 cursor-blink">_</span>
       </a>
-
+ 
       <!-- Center Nav Links -->
       <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
         <a href="#about" class="hover:text-cyan-300 transition-colors hover-target">About</a>
@@ -261,10 +261,10 @@
       </nav>
     </div>
   </header>
-
+ 
   <!-- Main Content -->
   <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
-
+ 
     <!-- HERO SECTION -->
     <section class="pt-16 sm:pt-28 pb-16 sm:pb-24">
       <!-- Status Pill -->
@@ -274,7 +274,7 @@
         </span>
         <span>Available for opportunities • Mumbai, India</span>
       </div>
-
+ 
       <!-- Bold Headline -->
       <h1 class="hero-stagger text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[1.03] mb-4">
         Ishan Kanadia
@@ -282,7 +282,7 @@
       <p class="hero-stagger font-mono text-xl sm:text-3xl font-medium text-gradient-glow mb-6">
         Full-Stack Developer | AI & RAG Engineer<span class="text-cyan-400 cursor-blink">_</span>
       </p>
-
+ 
       <!-- Punchy Pitch -->
       <p class="hero-stagger max-w-2xl text-base sm:text-lg text-zinc-300/90 leading-relaxed mb-10">
         <span class="text-white font-medium">Building production Full-Stack apps & AI agents that actually ship.</span><br />
@@ -294,7 +294,7 @@
         <span class="font-mono text-sm text-indigo-300">ASP.NET Core</span> &
         <span class="font-mono text-sm text-cyan-300">Angular</span>.
       </p>
-
+ 
       <!-- CTAs -->
       <div class="hero-stagger flex flex-wrap items-center gap-3.5 mb-16">
         <a
@@ -340,7 +340,7 @@
           <span>LinkedIn</span>
         </a>
       </div>
-
+ 
       <!-- Nova-Style Stats Bar -->
       <div class="hero-stagger grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 pt-8 border-t border-white/10">
         <div class="tilt-card glass-card rounded-2xl p-5 hover-target">
@@ -359,7 +359,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- ABOUT ME SECTION -->
     <section id="about" class="gsap-section py-16 sm:py-24">
       <div class="mb-10">
@@ -381,7 +381,7 @@
         </p>
       </div>
     </section>
-
+ 
     <!-- FEATURED PROJECTS SECTION -->
     <section id="projects" class="gsap-section py-16 sm:py-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -391,7 +391,7 @@
         </div>
         <p class="text-sm text-zinc-400 max-w-sm">Click any card to inspect its interactive architecture pipeline modal.</p>
       </div>
-
+ 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Project 1: SEBI Circular Assistant -->
         <article
@@ -411,10 +411,10 @@
               SEBI Circular Assistant
             </h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Full-stack RAG web app & automated regulatory agent for querying ~200 Indian financial circulars with hybrid BM25 + dense search and reranking.
+              RAG web app that answers questions over ~200 SEBI circulars with cited sources, plus a circular calendar and a daily agent that emails a digest of new circulars.
             </p>
             <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 font-mono text-xs text-cyan-300 mb-5">
-              <span>⚡ 75% → 92% Retrieval Accuracy</span>
+              <span>⚡ 75% → 92% Evidence Retrieval</span>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08]">
@@ -426,7 +426,7 @@
             <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">GitHub Actions</span>
           </div>
         </article>
-
+ 
         <!-- Project 2: JBMGuru AI Chat Assistant -->
         <article
           onclick="openProjectModal('jbmguru')"
@@ -459,7 +459,7 @@
             <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">Pinecone</span>
           </div>
         </article>
-
+ 
         <!-- Project 3: Sentinel-AI -->
         <article
           onclick="openProjectModal('sentinel')"
@@ -523,7 +523,7 @@
             <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">Custom JS</span>
           </div>
         </article>
-
+ 
         <!-- Project 5: Pharmacy Management System (Capgemini) -->
         <article
           onclick="openProjectModal('pharmacy')"
@@ -555,7 +555,7 @@
             <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">SQL Server</span>
           </div>
         </article>
-
+ 
         <!-- Project 6: Freelance Web & AI Agent Builds -->
         <article
           onclick="openProjectModal('freelance')"
@@ -589,14 +589,14 @@
         </article>
       </div>
     </section>
-
+ 
     <!-- EXPERIENCE TIMELINE SECTION -->
     <section id="experience" class="gsap-section py-16 sm:py-24">
       <div class="mb-10">
         <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">// Career Path</p>
         <h2 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">Experience</h2>
       </div>
-
+ 
       <div class="relative border-l border-cyan-500/25 ml-3 sm:ml-4 space-y-8 pl-6 sm:pl-8">
         <!-- Role 1: Freelance -->
         <div class="relative">
@@ -618,7 +618,7 @@
             </ul>
           </div>
         </div>
-
+ 
         <!-- Role 2: Amplitude Software System Private Ltd -->
         <div class="relative">
           <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-4 border-[#050507] shadow-[0_0_12px_rgba(52,211,153,0.75)]"></span>
@@ -639,7 +639,7 @@
             </ul>
           </div>
         </div>
-
+ 
         <!-- Role 3: Capgemini -->
         <div class="relative">
           <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-400 border-4 border-[#050507] shadow-[0_0_12px_rgba(99,102,241,0.75)]"></span>
@@ -662,14 +662,14 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- TECH STACK BENTO GRID -->
     <section id="stack" class="gsap-section py-16 sm:py-24">
       <div class="mb-10">
         <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">// Arsenal</p>
         <h2 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">Tech Stack</h2>
       </div>
-
+ 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- AI & Generative AI -->
         <div class="tilt-card glass-card rounded-2xl p-6 hover-target">
@@ -690,7 +690,7 @@
             <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-200 font-mono text-xs">AWS Textract</span>
           </div>
         </div>
-
+ 
         <!-- Backend Development -->
         <div class="tilt-card glass-card rounded-2xl p-6 hover-target">
           <div class="flex items-center gap-2.5 mb-4">
@@ -707,7 +707,7 @@
             <span class="px-3 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-200 font-mono text-xs">JWT Authentication</span>
           </div>
         </div>
-
+ 
         <!-- Frontend Development -->
         <div class="tilt-card glass-card rounded-2xl p-6 hover-target">
           <div class="flex items-center gap-2.5 mb-4">
@@ -723,7 +723,7 @@
             <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 font-mono text-xs">Tailwind CSS</span>
           </div>
         </div>
-
+ 
         <!-- Database & Tools -->
         <div class="tilt-card glass-card rounded-2xl p-6 hover-target">
           <div class="flex items-center gap-2.5 mb-4">
@@ -743,7 +743,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- EDUCATION SECTION -->
     <section id="education" class="gsap-section py-16 sm:py-24">
       <div class="mb-10">
@@ -761,14 +761,14 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- CERTIFICATIONS SECTION -->
     <section id="certifications" class="gsap-section py-16 sm:py-24">
       <div class="mb-10">
         <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">// Credentials</p>
         <h2 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">Certifications</h2>
       </div>
-
+ 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- Cert 1: Microsoft AI-900 -->
         <a
@@ -788,7 +788,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </a>
-
+ 
         <!-- Cert 2: Python – Udemy -->
         <a
           href="https://drive.google.com/file/d/1EU69BB9lK7WUGZTJw5DbrElyo7oN-aTX/view?usp=drive_link"
@@ -807,7 +807,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </a>
-
+ 
         <!-- Cert 3: Google Data Analytics – Coursera -->
         <a
           href="https://www.coursera.org/account/accomplishments/professional-cert/3JW6DHFZ9LBZ"
@@ -826,7 +826,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
           </svg>
         </a>
-
+ 
         <!-- Cert 4: Intro to Generative AI – Coursera -->
         <a
           href="https://www.coursera.org/account/accomplishments/verify/ZTE73VUV42ZL"
@@ -847,7 +847,7 @@
         </a>
       </div>
     </section>
-
+ 
     <!-- CONTACT FOOTER -->
     <footer id="contact" class="gsap-section pt-16 pb-12 border-t border-white/[0.08]">
       <div class="tilt-card glass-card rounded-3xl p-8 sm:p-12 text-center mb-10 hover-target">
@@ -858,7 +858,7 @@
         <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
           Open to Full-Stack, Backend, and AI/ML Engineer roles in Mumbai, Bangalore, or Remote.
         </p>
-
+ 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJNwfPglNVmKtFQKZfTjTTBmzTbrmzFkFxGlqHrvtZZrmmblKTCfCktwTrVLLXJJrgFpDHg"
@@ -883,18 +883,18 @@
             <span>LinkedIn</span>
           </a>
         </div>
-
+ 
         <p class="font-mono text-xs text-zinc-500 mt-6">
           📍 Mumbai, Maharashtra, India
         </p>
       </div>
-
+ 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-zinc-500 font-mono">
         <p>© 2026 Ishan Kanadia</p>
       </div>
     </footer>
   </main>
-
+ 
   <!-- PROJECT ARCHITECTURE MODAL -->
   <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="relative w-full max-w-2xl rounded-2xl bg-[#0d0d12] border border-cyan-500/25 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
@@ -939,33 +939,39 @@
           <h4 class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-2.5">Tech Stack</h4>
           <div id="modal-tags" class="flex flex-wrap gap-2"></div>
         </div>
+        <a
+          id="modal-repo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden hover-target px-4 py-2.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-sm transition-colors"
+        >View Code on GitHub ↗</a>
       </div>
     </div>
   </div>
-
+ 
   <!-- INTERACTIVE SCRIPTS: THREE.JS + CURSOR + 3D TILT + GSAP + MODALS -->
   <script>
     /* ==========================================
 1. THREE.JS 3D NEURAL CONSTELLATION & CORE
        ========================================== */
     let icoMat, torusMat, particlesMat, linesMat;
-
+ 
     function initThreeBackground() {
       const canvas = document.getElementById('bg-canvas');
       if (!canvas || typeof THREE === 'undefined') return;
-
+ 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
       camera.position.z = 26;
-
+ 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-
+ 
       // Group for parallax & scroll
       const worldGroup = new THREE.Group();
       scene.add(worldGroup);
-
+ 
       // Sleek Rotating Wireframe Icosahedron Core (Cyan)
       const icoGeo = new THREE.IcosahedronGeometry(7.2, 1);
       icoMat = new THREE.MeshBasicMaterial({
@@ -977,7 +983,7 @@
       const icoMesh = new THREE.Mesh(icoGeo, icoMat);
       icoMesh.position.set(10, 1, -4);
       worldGroup.add(icoMesh);
-
+ 
       // Inner Torus-Knot Core (Indigo)
       const torusGeo = new THREE.TorusKnotGeometry(3.4, 0.75, 100, 14);
       torusMat = new THREE.MeshBasicMaterial({
@@ -995,34 +1001,34 @@
       const positions = new Float32Array(particleCount * 3);
       const colors = new Float32Array(particleCount * 3);
       const velocities = [];
-
+ 
       const palette = [
         new THREE.Color(0x22d3ee), // cyan
         new THREE.Color(0x818cf8), // indigo
         new THREE.Color(0xe4e4e7), // white
       ];
-
+ 
       for (let i = 0; i < particleCount; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 58;
         positions[i * 3 + 1] = (Math.random() - 0.5) * 40;
         positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-
+ 
         const c = palette[i % palette.length];
         colors[i * 3] = c.r;
         colors[i * 3 + 1] = c.g;
         colors[i * 3 + 2] = c.b;
-
+ 
         velocities.push({
           x: (Math.random() - 0.5) * 0.015,
           y: (Math.random() - 0.5) * 0.015,
           z: (Math.random() - 0.5) * 0.01
         });
       }
-
+ 
       const particleGeo = new THREE.BufferGeometry();
       particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
+ 
       particlesMat = new THREE.PointsMaterial({
         size: 0.28,
         vertexColors: true,
@@ -1031,13 +1037,13 @@
       });
       const particlePoints = new THREE.Points(particleGeo, particlesMat);
       worldGroup.add(particlePoints);
-
+ 
       // Neural Connecting Lines
       const maxDistance = 7.5;
       const linePositions = new Float32Array(particleCount * particleCount * 3);
       const lineGeo = new THREE.BufferGeometry();
       lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-
+ 
       linesMat = new THREE.LineBasicMaterial({
         color: 0x06b6d4,
         transparent: true,
@@ -1045,67 +1051,67 @@
       });
       const lineSegments = new THREE.LineSegments(lineGeo, linesMat);
       worldGroup.add(lineSegments);
-
+ 
       // Mouse & Scroll tracking
       let mouseX = 0;
       let mouseY = 0;
       let targetX = 0;
       let targetY = 0;
       let scrollY = window.scrollY;
-
+ 
       window.addEventListener('mousemove', (e) => {
         mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
         mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
       });
-
+ 
       window.addEventListener('scroll', () => {
         scrollY = window.scrollY;
       }, { passive: true });
-
+ 
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
-
+ 
       // Animation Loop
       function animate() {
         requestAnimationFrame(animate);
-
+ 
         // Smooth mouse parallax
         targetX += (mouseX - targetX) * 0.04;
         targetY += (mouseY - targetY) * 0.04;
-
+ 
         worldGroup.rotation.y = targetX * 0.28;
         worldGroup.rotation.x = targetY * 0.18;
-
+ 
         // Scroll zoom & shift
         const scrollRatio = scrollY / (document.body.scrollHeight - window.innerHeight || 1);
         camera.position.z = 26 - scrollRatio * 9;
         icoMesh.position.y = 1 - scrollRatio * 4.5;
         torusMesh.position.y = 1 - scrollRatio * 4.5;
-
+ 
         // Rotate wireframe core
         icoMesh.rotation.x += 0.0022;
         icoMesh.rotation.y += 0.0032;
         torusMesh.rotation.x -= 0.0035;
         torusMesh.rotation.y -= 0.0022;
-
+ 
         // Update particles & neural links
         const posAttr = particleGeo.attributes.position;
         const posArr = posAttr.array;
-
+ 
         for (let i = 0; i < particleCount; i++) {
           posArr[i * 3] += velocities[i].x;
           posArr[i * 3 + 1] += velocities[i].y;
           posArr[i * 3 + 2] += velocities[i].z;
-
+ 
           if (Math.abs(posArr[i * 3]) > 29) velocities[i].x *= -1;
           if (Math.abs(posArr[i * 3 + 1]) > 20) velocities[i].y *= -1;
           if (Math.abs(posArr[i * 3 + 2]) > 15) velocities[i].z *= -1;
         }
         posAttr.needsUpdate = true;
-
+ 
         let lineIdx = 0;
         const lineArr = lineGeo.attributes.position.array;
         for (let i = 0; i < particleCount; i++) {
@@ -1126,13 +1132,13 @@
         }
         lineGeo.setDrawRange(0, lineIdx / 3);
         lineGeo.attributes.position.needsUpdate = true;
-
+ 
         renderer.render(scene, camera);
       }
-
+ 
       animate();
     }
-
+ 
     /* ==========================================
 2. CUSTOM MAGNETIC GLOWING CURSOR
        ========================================== */
@@ -1140,19 +1146,19 @@
       const ring = document.getElementById('cursor-ring');
       const dot = document.getElementById('cursor-dot');
       if (!ring || !dot || window.matchMedia('(pointer: coarse)').matches) return;
-
+ 
       let mx = window.innerWidth / 2;
       let my = window.innerHeight / 2;
       let rx = mx;
       let ry = my;
-
+ 
       window.addEventListener('mousemove', (e) => {
         mx = e.clientX;
         my = e.clientY;
         dot.style.left = `${mx}px`;
         dot.style.top = `${my}px`;
       });
-
+ 
       function renderCursor() {
         rx += (mx - rx) * 0.42;
         ry += (my - ry) * 0.42;
@@ -1161,14 +1167,14 @@
         requestAnimationFrame(renderCursor);
       }
       renderCursor();
-
+ 
       // Expand on interactive targets
       document.querySelectorAll('a, button, .hover-target').forEach((el) => {
         el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
         el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
       });
     }
-
+ 
     /* ==========================================
 3. 3D PERSPECTIVE TILT & SPOTLIGHT CARDS
        ========================================== */
@@ -1179,21 +1185,21 @@
           const rect = card.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-
+ 
           card.style.setProperty('--mouse-x', `${x}px`);
           card.style.setProperty('--mouse-y', `${y}px`);
-
+ 
           const rotateX = ((y - rect.height / 2) / rect.height) * -7;
           const rotateY = ((x - rect.width / 2) / rect.width) * 7;
           card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
         });
-
+ 
         card.addEventListener('mouseleave', () => {
           card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
         });
       });
     }
-
+ 
     /* ==========================================
 4. GSAP SCROLL-TRIGGERED ANIMATIONS
        ========================================== */
@@ -1201,7 +1207,7 @@
       if (typeof gsap === 'undefined') return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       gsap.registerPlugin(ScrollTrigger);
-
+ 
       // Hero Stagger Reveal
       gsap.from('.hero-stagger', {
         y: 32,
@@ -1211,7 +1217,7 @@
         ease: 'power3.out',
         clearProps: 'transform'
       });
-
+ 
       // Section Reveal on Scroll
       document.querySelectorAll('.gsap-section').forEach((section) => {
         gsap.from(section, {
@@ -1227,7 +1233,7 @@
         });
       });
     }
-
+ 
     /* ==========================================
 5. PROJECT MODALS
        ========================================== */
@@ -1235,25 +1241,28 @@
       sebi: {
         badge: 'Flagship · Hybrid RAG System',
         title: 'SEBI Circular Assistant',
-        desc: 'A full-stack RAG web application and daily regulatory monitoring agent that ingests, indexes, and answers complex queries across ~200 Indian financial circulars with high citation accuracy.',
-        problem: 'Tracking and searching hundreds of dense PDF circulars manually is slow and error-prone for compliance analysts.',
-        contribution: 'Architected the end-to-end ingestion scraper, hybrid BM25 + dense vector retrieval pipeline, reranking layer, FastAPI backend, and GitHub Actions automation.',
-        challenges: 'Improving retrieval precision on legal/financial phrasing where pure semantic search missed exact circular numbers and clauses.',
-        metric: '⚡ Retrieval Accuracy boosted from 75% → 92% across ~200 indexed SEBI circulars.',
+        repo: 'https://github.com/Ishaaaan05/sebi_circular-agent',
+        desc: 'A RAG web app that answers plain-English questions over ~200 SEBI circulars with citations (title, date, page, link), and says so when the answer is not in the indexed circulars. A daily agent emails a digest of new circulars.',
+        problem: 'Finding one rule across hundreds of dense PDF circulars is slow, and new circulars are easy to miss.',
+        contribution: 'Built the SEBI scraper, hybrid BM25 + dense retrieval with a cross-encoder reranker, FastAPI backend and chat UI, circular calendar, LangGraph monitoring agent, evaluation scripts and pytest suite.',
+        challenges: 'Dense search alone sometimes missed the passage that held the answer; hybrid search with reranking improved this. Dates written by the LLM can be wrong, so the agent keeps a date only if it appears in the circular text.',
+        metric: '⚡ Evidence retrieval improved from 75% (dense) to 92% (hybrid + rerank) on a 36-question eval set.',
         arch: [
-          'PDF Scraper',
+          'SEBI Scraper',
           'Chunking & Metadata',
-          'Hybrid BM25 + FastEmbed',
+          'FastEmbed + ChromaDB',
+          'Hybrid BM25 + Dense Search',
           'Cross-Encoder Reranking',
-          'LangGraph Orchestration',
-          'FastAPI + GitHub Actions CI'
+          'Gemini Cited Answer',
+          'FastAPI + Chat UI'
         ],
         highlights: [
-          'Automated daily ingestion pipeline for new SEBI circulars via GitHub Actions.',
-          'Combined lexical BM25 with FastEmbed dense vectors stored in ChromaDB.',
-          'Added cross-encoder reranking to minimize hallucinations and maximize top-k relevance.'
+          'Cited answers: the model answers only from retrieved sources, and the UI shows the sources it cited.',
+          'Circular calendar: pick a date or a From/To range, open the circular on SEBI, or ask a question about just that one.',
+          'LangGraph agent, run daily by GitHub Actions: summarises new circulars, validates dates and emails an HTML digest.',
+          '68 automated pytest tests that need no internet or LLM.'
         ],
-        tags: ['Python', 'FastAPI', 'ChromaDB', 'FastEmbed', 'Hybrid BM25', 'Reranking', 'LangGraph', 'GitHub Actions']
+        tags: ['Python', 'FastAPI', 'ChromaDB', 'FastEmbed', 'Hybrid BM25', 'Reranking', 'LangGraph', 'Gemini', 'GitHub Actions', 'pytest']
       },
       jbmguru: {
         badge: 'Enterprise AI',
@@ -1367,7 +1376,7 @@
         tags: ['Full-Stack Web', 'AI Agents', 'FastAPI', 'LangGraph', 'Deployment']
       }
     };
-
+ 
     function openProjectModal(key) {
       const data = PROJECTS[key];
       if (!data) return;
@@ -1378,38 +1387,44 @@
       document.getElementById('modal-contribution').textContent = data.contribution;
       document.getElementById('modal-challenges').textContent = data.challenges;
       document.getElementById('modal-metric-box').textContent = data.metric;
-
+ 
       document.getElementById('modal-arch').innerHTML = data.arch.map((step, i) => {
         const arrow = i < data.arch.length - 1 ? `<span class="text-cyan-400 font-mono text-xs">→</span>` : '';
         return `<span class="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[11px] text-zinc-200">${step}</span>${arrow}`;
       }).join('');
-
+ 
       document.getElementById('modal-highlights').innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
       document.getElementById('modal-tags').innerHTML = data.tags
         .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-zinc-300">${tag}</span>`)
         .join('');
-
+ 
+      // The GitHub link shows only for projects that have a public repo
+      const repoLink = document.getElementById('modal-repo');
+      if (data.repo) repoLink.href = data.repo;
+      repoLink.classList.toggle('hidden', !data.repo);
+      repoLink.classList.toggle('inline-flex', !!data.repo);
+ 
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
+ 
     function closeProjectModal() {
       const modal = document.getElementById('project-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
-
+ 
     document.getElementById('project-modal').addEventListener('click', (e) => {
       if (e.target.id === 'project-modal') closeProjectModal();
     });
-
+ 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeProjectModal();
       }
     });
-
+ 
     // Boot everything on window load
     window.addEventListener('load', () => {
       initThreeBackground();
