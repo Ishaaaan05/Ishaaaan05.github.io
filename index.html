@@ -411,7 +411,7 @@
               SEBI Circular Assistant
             </h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              RAG web app that answers questions over ~200 SEBI circulars with cited sources, plus a circular calendar and a daily agent that emails a digest of new circulars.
+              RAG web app that answers questions over 230+ SEBI documents with cited sources, shows how each rule changed over time, and warns when a circular is out of date.
             </p>
             <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 font-mono text-xs text-cyan-300 mb-5">
               <span>⚡ 75% → 92% Evidence Retrieval</span>
@@ -1242,11 +1242,11 @@
         badge: 'Flagship · Hybrid RAG System',
         title: 'SEBI Circular Assistant',
         repo: 'https://github.com/Ishaaaan05/sebi_circular-agent',
-        desc: 'A RAG web app that answers plain-English questions over ~200 SEBI circulars with citations (title, date, page, link), and says so when the answer is not in the indexed circulars. A daily agent emails a digest of new circulars.',
-        problem: 'Finding one rule across hundreds of dense PDF circulars is slow, and new circulars are easy to miss.',
-        contribution: 'Built the SEBI scraper, hybrid BM25 + dense retrieval with a cross-encoder reranker, FastAPI backend and chat UI, circular calendar, LangGraph monitoring agent, evaluation scripts and pytest suite.',
-        challenges: 'Dense search alone sometimes missed the passage that held the answer; hybrid search with reranking improved this. Dates written by the LLM can be wrong, so the agent keeps a date only if it appears in the circular text.',
-        metric: '⚡ Evidence retrieval improved from 75% (dense) to 92% (hybrid + rerank) on a 36-question eval set.',
+        desc: 'A RAG web app that answers plain-English questions over 230+ SEBI circulars and master circulars with citations (title, date, page, link), and says so when the answer is not there. It also shows how a rule changed over time and warns when a circular is out of date. A daily agent emails a digest of new circulars.',
+        problem: 'Finding one rule across hundreds of dense PDF circulars is slow. SEBI also moves deadlines and replaces circulars, so an answer from an old circular can be wrong today.',
+        contribution: 'Built the SEBI scraper, hybrid BM25 + dense retrieval with a cross-encoder reranker, rule-history timelines, out-of-date warnings, FastAPI backend and web UI, LangGraph monitoring agent, evaluation scripts and pytest suite.',
+        challenges: 'Adding 26 long master circulars crowded out the shorter ones, and evidence retrieval fell from 100% to 81% on a 21-question set. Searching the two groups separately brought it back to 95%. Dates written by the LLM can be wrong, so the agent keeps a date only if it appears in the circular text.',
+        metric: '⚡ Evidence retrieval improved from 75% (dense) to 92% (hybrid + rerank) on a 36-question eval set, measured on the first ~200 circulars.',
         arch: [
           'SEBI Scraper',
           'Chunking & Metadata',
@@ -1254,13 +1254,16 @@
           'Hybrid BM25 + Dense Search',
           'Cross-Encoder Reranking',
           'Gemini Cited Answer',
+          'Rule History & Out-of-date Notes',
           'FastAPI + Chat UI'
         ],
         highlights: [
           'Cited answers: the model answers only from retrieved sources, and the UI shows the sources it cited.',
+          'Rule history: 24 timelines show when a rule started, when its deadline moved, and which circular is the latest. Built by matching circular numbers and dates, without an LLM.',
+          'Out-of-date warnings: 77 circulars are flagged as now covered by a newer master circular, with a link to it.',
           'Circular calendar: pick a date or a From/To range, open the circular on SEBI, or ask a question about just that one.',
           'LangGraph agent, run daily by GitHub Actions: summarises new circulars, validates dates and emails an HTML digest.',
-          '68 automated pytest tests that need no internet or LLM.'
+          '120 automated pytest tests that need no internet or LLM.'
         ],
         tags: ['Python', 'FastAPI', 'ChromaDB', 'FastEmbed', 'Hybrid BM25', 'Reranking', 'LangGraph', 'Gemini', 'GitHub Actions', 'pytest']
       },
