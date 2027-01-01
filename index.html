@@ -427,7 +427,41 @@
           </div>
         </article>
  
-        <!-- Project 2: Passport Reader -->
+        <!-- Project 2: Clinic Appointment Assistant -->
+        <article
+          onclick="openProjectModal('clinic')"
+          class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                Chat Automation · Prototype
+              </span>
+              <svg class="w-4 h-4 text-zinc-500 group-hover:text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
+              Clinic Appointment Assistant
+            </h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              WhatsApp assistant that books, moves and cancels clinic appointments in English, Hindi and Marathi, and offers cancelled slots to patients on a waiting list.
+            </p>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 font-mono text-xs text-emerald-300 mb-5">
+              <span>📅 No Double Bookings + Waiting List</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.08]">
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">Python</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">FastAPI</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">SQLite</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">WhatsApp Cloud API</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">Google Calendar API</span>
+            <span class="px-2 py-0.5 rounded bg-white/[0.06] text-zinc-200 font-mono text-[11px]">pytest</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Passport Reader -->
         <article
           onclick="openProjectModal('passport')"
           class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
@@ -461,7 +495,7 @@
           </div>
         </article>
  
-        <!-- Project 3: JBMGuru AI Chat Assistant -->
+        <!-- Project 4: JBMGuru AI Chat Assistant -->
         <article
           onclick="openProjectModal('jbmguru')"
           class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
@@ -494,7 +528,7 @@
           </div>
         </article>
  
-        <!-- Project 4: Business Process Automation (ABB Inc. — Capgemini) -->
+        <!-- Project 5: Business Process Automation (ABB Inc. — Capgemini) -->
         <article
           onclick="openProjectModal('abb')"
           class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
@@ -526,7 +560,7 @@
           </div>
         </article>
  
-        <!-- Project 5: Pharmacy Management System (Capgemini) -->
+        <!-- Project 6: Pharmacy Management System (Capgemini) -->
         <article
           onclick="openProjectModal('pharmacy')"
           class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
@@ -558,10 +592,10 @@
           </div>
         </article>
  
-        <!-- Project 6: Freelance Web & AI Agent Builds -->
+        <!-- Project 7: Freelance Web & AI Agent Builds -->
         <article
           onclick="openProjectModal('freelance')"
-          class="tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
+          class="lg:col-span-3 tilt-card glass-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group hover-target"
         >
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
@@ -950,6 +984,12 @@
           rel="noopener noreferrer"
           class="hidden hover-target px-4 py-2.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-sm transition-colors"
         >View Code on GitHub ↗</a>
+        <a
+          id="modal-demo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden hover-target px-4 py-2.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-semibold text-sm transition-colors"
+        >Watch Demo Video ↗</a>
       </div>
     </div>
   </div>
@@ -1269,6 +1309,32 @@
         ],
         tags: ['Python', 'FastAPI', 'ChromaDB', 'FastEmbed', 'Hybrid BM25', 'Reranking', 'LangGraph', 'Gemini', 'GitHub Actions', 'pytest']
       },
+      clinic: {
+        badge: 'Chat Automation · Working Prototype',
+        title: 'Clinic Appointment Assistant',
+        demo: 'https://drive.google.com/file/d/1kCYWpjhgb_ikfE0lnHZFSScQVNLGwDZJ/view?usp=sharing',
+        desc: 'A WhatsApp assistant that lets patients book, move or cancel a clinic appointment in English, Hindi or Marathi, and is built to sync each booking to the clinic calendar and a sheet. Working prototype: the full conversation runs locally, and the WhatsApp and Google integrations are tested against simulated APIs.',
+        problem: 'Small clinics take bookings by phone, so patients cannot book after hours, and a cancelled slot often stays empty because nobody else knows it is free.',
+        contribution: 'Designed the product flow and built the prototype with AI-assisted development: conversation engine, booking database, waiting list, WhatsApp webhook, Google Calendar and Sheets sync, reminders and staff commands.',
+        challenges: 'Two patients can confirm the same slot at the same moment, so a unique constraint in the database decides, not the chat. Names such as Ravi also mean Sunday in Hindi, so dates are read differently while the assistant is asking for a name.',
+        metric: '📅 54 automated tests, including 20 threads competing for one slot with exactly one booking.',
+        arch: [
+          'WhatsApp Message',
+          'Signed Webhook (FastAPI)',
+          'Rules First, Optional LLM',
+          'Booking Engine',
+          'SQLite Slot Constraint',
+          'Calendar + Sheet Sync',
+          'Staff Alerts & Reminders'
+        ],
+        highlights: [
+          'Waiting list: a cancelled slot is offered to one patient at a time and held for 15 minutes before the next person is asked.',
+          'The LLM only reads messages the rules cannot understand. It never books a slot or writes a reply.',
+          'Webhook signature checks, duplicate-message handling, and retries when calendar sync fails.',
+          'Urgent messages tell the patient to call 112 and alert the staff. The assistant gives no medical advice.'
+        ],
+        tags: ['Python', 'FastAPI', 'SQLite', 'WhatsApp Cloud API', 'Google Calendar API', 'Google Sheets API', 'Claude API', 'pytest']
+      },
       passport: {
         badge: 'OCR · Document Verification',
         title: 'Passport Reader',
@@ -1411,6 +1477,12 @@
       repoLink.classList.toggle('hidden', !data.repo);
       repoLink.classList.toggle('inline-flex', !!data.repo);
  
+      // The demo link shows only for projects that have a video
+      const demoLink = document.getElementById('modal-demo');
+      if (data.demo) demoLink.href = data.demo;
+      demoLink.classList.toggle('hidden', !data.demo);
+      demoLink.classList.toggle('inline-flex', !!data.demo);
+
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
